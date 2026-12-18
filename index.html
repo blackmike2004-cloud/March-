@@ -54,15 +54,13 @@ Marché de Goma • © 2026
 
 <script>
 let whatsappNumber = "243997185755";
-
 let cats=["Tout","Vêtements","Chaussures","Accessoires","Électronique","Beauté","Nourriture","Maison"];
 let catActive="Tout";
-
 let produits=[
-{id:1,nom:"Robe Boubou Bleue + Jaune",cat:"Vêtements",prix:0,img:"robe1.jpg",vendeur:"Fournisseur vérifié"},
-{id:2,nom:"Robe Boubou Orange",cat:"Vêtements",prix:0,img:"robe2.jpg",vendeur:"Fournisseur vérifié"},
-{id:3,nom:"Robe Boubou Violette",cat:"Vêtements",prix:0,img:"robe3.jpg",vendeur:"Fournisseur vérifié"},
-{id:4,nom:"Robe Boubou Beige Fleurie",cat:"Vêtements",prix:0,img:"robe4.jpg",vendeur:"Fournisseur vérifié"},
+{id:1,nom:"Robe Boubou Bleue + Jaune",cat:"Vêtements",prix:0,img:"IMG_3621.jpeg",vendeur:"Fournisseur vérifié"},
+{id:2,nom:"Robe Boubou Orange",cat:"Vêtements",prix:0,img:"IMG_3622.jpeg",vendeur:"Fournisseur vérifié"},
+{id:3,nom:"Robe Boubou Violette",cat:"Vêtements",prix:0,img:"IMG_3623.jpeg",vendeur:"Fournisseur vérifié"},
+{id:4,nom:"Robe Boubou Beige Fleurie",cat:"Vêtements",prix:0,img:"IMG_3624.jpeg",vendeur:"Fournisseur vérifié"},
 {id:5,nom:"Basket Adidas Campus Noir",cat:"Chaussures",prix:0,img:"chaussure1.jpg",vendeur:"Fournisseur vérifié"},
 {id:6,nom:"Basket Nike Shox Noir",cat:"Chaussures",prix:0,img:"chaussure2.jpg",vendeur:"Fournisseur vérifié"},
 {id:7,nom:"Basket Nike Air Max Vert",cat:"Chaussures",prix:0,img:"chaussure3.jpg",vendeur:"Fournisseur vérifié"},
@@ -97,7 +95,6 @@ let produits=[
 {id:36,nom:"Ring Light + Trépied + Support Téléphone",cat:"Électronique",prix:0,img:"ring1.jpg",vendeur:"Fournisseur vérifié"},
 {id:37,nom:"Ring Light avec Trépied Pro",cat:"Électronique",prix:0,img:"ring2.jpg",vendeur:"Fournisseur vérifié"},
 ];
-
 function afficherCats(){
   document.getElementById("cats").innerHTML = cats.map(c=>`<button class="${c===catActive?'active':''}" onclick="setCat('${c}')">${c}</button>`).join("");
 }
