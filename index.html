@@ -3,121 +3,319 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Marché de Goma - Achetez en ligne</title>
+<title>March- | Boutique Bukavu</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#f4f4f4;color:#222}
-header{background:#0a7a42;color:white;padding:15px;text-align:center;position:sticky;top:0;z-index:10}
-header h1{font-size:22px}
-header p{font-size:13px;opacity:.95}
-.pay{background:#fff3cd;color:#333;padding:10px 12px;text-align:center;font-size:13px;font-weight:bold}
-.search{padding:12px}
-.search input{width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;font-size:15px}
-.cats{display:flex;gap:8px;overflow-x:auto;padding:0 12px 12px;white-space:nowrap}
-.cats button{padding:8px 14px;border-radius:20px;border:1px solid #0a7a42;background:white;color:#0a7a42;font-weight:bold;cursor:pointer}
-.cats button.active{background:#0a7a42;color:white}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:0 12px 20px}
-.card{background:white;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.card img{width:100%;height:170px;object-fit:cover;display:block;background:#eee}
-.info{padding:10px}
-.info h3{font-size:14px;line-height:1.3;min-height:36px}
-.cat{font-size:11px;color:#888;margin:4px 0}
-.price{font-weight:bold;color:#0a7a42;font-size:14px;margin:5px 0}
-.seller{font-size:11px;color:#666}
-.btn{display:block;text-align:center;background:#25D366;color:white;padding:9px;border-radius:8px;text-decoration:none;font-weight:bold;font-size:13px;margin-top:8px}
-footer{text-align:center;padding:15px;font-size:12px;color:#555;line-height:1.6;background:white}
-@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}.card img{height:210px}}
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+font-family: Arial, sans-serif;
+}
+body {
+background: #f6f6f6;
+}
+header {
+background: #111;
+color: #fff;
+padding: 15px;
+position: sticky;
+top: 0;
+z-index: 10;
+}
+.top {
+display: flex;
+justify-content: space-between;
+align-items: center;
+max-width: 1100px;
+margin: auto;
+}
+.top h1 {
+font-size: 24px;
+letter-spacing: 2px;
+}
+.top h1 span {
+color: #ff5f7a;
+}
+.cart-btn {
+background: #ff5f7a;
+color: #fff;
+border: none;
+padding: 10px 15px;
+border-radius: 20px;
+font-weight: bold;
+cursor: pointer;
+}
+.search {
+max-width: 1100px;
+margin: 12px auto 0;
+padding: 0 12px;
+}
+.search input {
+width: 100%;
+padding: 13px;
+border-radius: 25px;
+border: 1px solid #ddd;
+outline: none;
+font-size: 15px;
+}
+.cats {
+max-width: 1100px;
+margin: 12px auto;
+padding: 0 12px;
+display: flex;
+gap: 8px;
+overflow: auto;
+}
+.cats button {
+border: 1px solid #ddd;
+background: #fff;
+padding: 9px 16px;
+border-radius: 20px;
+cursor: pointer;
+white-space: nowrap;
+}
+.cats button.active {
+background: #111;
+color: #fff;
+}
+.grid {
+max-width: 1100px;
+margin: 15px auto;
+padding: 0 12px;
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 12px;
+}
+.card {
+background: #fff;
+border-radius: 15px;
+overflow: hidden;
+box-shadow: 0 2px 10px rgba(0,0,0,.07);
+}
+.card img {
+width: 100%;
+height: 210px;
+object-fit: cover;
+}
+.card-body {
+padding: 12px;
+}
+.card-body h3 {
+font-size: 15px;
+}
+.card-body p {
+font-size: 13px;
+color: #777;
+margin: 4px 0;
+}
+.price {
+font-weight: bold;
+color: #ff5f7a;
+font-size: 16px;
+}
+.add {
+width: 100%;
+background: #25D366;
+color: #fff;
+border: none;
+padding: 11px;
+border-radius: 10px;
+font-weight: bold;
+margin-top: 8px;
+cursor: pointer;
+}
+.drawer {
+position: fixed;
+right: -100%;
+top: 0;
+width: 90%;
+max-width: 380px;
+height: 100%;
+background: #fff;
+z-index: 20;
+transition: .3s;
+padding: 20px;
+overflow: auto;
+box-shadow: -5px 0 20px rgba(0,0,0,.2);
+}
+.drawer.open {
+right: 0;
+}
+.drawer h2 {
+margin-bottom: 12px;
+}
+.cart-item {
+display: flex;
+gap: 10px;
+margin-bottom: 12px;
+align-items: center;
+}
+.cart-item img {
+width: 60px;
+height: 60px;
+object-fit: cover;
+border-radius: 10px;
+}
+.cart-item button {
+background: #ff5f7a;
+color: #fff;
+border: none;
+padding: 5px 10px;
+border-radius: 8px;
+}
+.total {
+font-weight: bold;
+font-size: 18px;
+margin: 15px 0;
+}
+.order {
+background: #25D366;
+color: #fff;
+display: block;
+text-align: center;
+padding: 13px;
+border-radius: 12px;
+text-decoration: none;
+font-weight: bold;
+}
+.close {
+background: #111;
+color: #fff;
+border: none;
+padding: 8px 14px;
+border-radius: 10px;
+margin-bottom: 15px;
+}
+.whatsapp {
+position: fixed;
+bottom: 20px;
+right: 20px;
+background: #25D366;
+color: #fff;
+width: 55px;
+height: 55px;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 28px;
+text-decoration: none;
+z-index: 15;
+}
+footer {
+text-align: center;
+padding: 25px;
+color: #888;
+font-size: 13px;
+}
+@media(min-width:700px){
+.grid{
+grid-template-columns: 1fr 1fr 1fr 1fr;
+}
+.card img{
+height: 250px;
+}
+}
 </style>
 </head>
 <body>
-
 <header>
-<h1>🛍️ Marché de Goma</h1>
-<p>Achetez facilement • Commande sur WhatsApp • Livraison à Goma</p>
-</header>
-
-<div class="pay">💳 Paiement : Mobile Money OU Face à Face • 📞 +243 997 185 755</div>
-
-<div class="search">
-<input id="search" placeholder="🔍 Rechercher : robe, basket, montre, iPhone..." oninput="afficher()">
+<div class="top">
+<h1>MARCH<span>-</span></h1>
+<button class="cart-btn" onclick="toggleCart()">
+🛒 Panier (<span id="count">0</span>)
+</button>
 </div>
-
-<div class="cats" id="cats"></div>
-
+</header>
+<div class="search">
+<input id="search" placeholder="Rechercher robe, chaussure..." oninput="render()">
+</div>
+<div class="cats">
+<button class="active" onclick="setCat('all',this)">Tout</button>
+<button onclick="setCat('robes',this)">👗 Robes</button>
+<button onclick="setCat('chaussures',this)">👟 Chaussures</button>
+</div>
 <div class="grid" id="grid"></div>
-
+<div class="drawer" id="drawer">
+<button class="close" onclick="toggleCart()">Fermer ✕</button>
+<h2>Ton Panier</h2>
+<div id="cartItems"></div>
+<div class="total" id="total">Total: 0 FC</div>
+<a class="order" id="orderBtn" href="#" target="_blank">
+Commander sur WhatsApp
+</a>
+</div>
+<a class="whatsapp" href="https://wa.me/243997185755">💬</a>
 <footer>
-<b>💳 Paiement :</b> Mobile Money ou Face à Face<br>
-<b>📞 WhatsApp :</b> +243 997 185 755<br>
-Marché de Goma • © 2026
+<b>MARCH-</b> | Bukavu, Sud-Kivu<br>
+WhatsApp: +243 997 185 755<br>
+© 2026 March- Tous droits réservés
 </footer>
-
 <script>
-let whatsappNumber = "243997185755";
-let cats=["Tout","Vêtements","Chaussures","Accessoires","Électronique","Beauté","Nourriture","Maison"];
-let catActive="Tout";
-let produits=[
-{id:1,nom:"Robe Boubou Bleue + Jaune",cat:"Vêtements",prix:0,img:"IMG_3621.jpeg",vendeur:"Fournisseur vérifié"},
-{id:2,nom:"Robe Boubou Orange",cat:"Vêtements",prix:0,img:"IMG_3622.jpeg",vendeur:"Fournisseur vérifié"},
-{id:3,nom:"Robe Boubou Violette",cat:"Vêtements",prix:0,img:"IMG_3623.jpeg",vendeur:"Fournisseur vérifié"},
-{id:4,nom:"Robe Boubou Beige Fleurie",cat:"Vêtements",prix:0,img:"IMG_3624.jpeg",vendeur:"Fournisseur vérifié"},
-{id:5,nom:"Basket Adidas Campus Noir",cat:"Chaussures",prix:0,img:"chaussure1.jpg",vendeur:"Fournisseur vérifié"},
-{id:6,nom:"Basket Nike Shox Noir",cat:"Chaussures",prix:0,img:"chaussure2.jpg",vendeur:"Fournisseur vérifié"},
-{id:7,nom:"Basket Nike Air Max Vert",cat:"Chaussures",prix:0,img:"chaussure3.jpg",vendeur:"Fournisseur vérifié"},
-{id:8,nom:"Basket Jordan 1 Marron Vert",cat:"Chaussures",prix:0,img:"chaussure4.jpg",vendeur:"Fournisseur vérifié"},
-{id:9,nom:"Basket Jordan 4 Bleu",cat:"Chaussures",prix:0,img:"chaussure5.jpg",vendeur:"Fournisseur vérifié"},
-{id:10,nom:"Basket Nike Air Force Vert Jaune",cat:"Chaussures",prix:0,img:"chaussure6.jpg",vendeur:"Fournisseur vérifié"},
-{id:11,nom:"Ensemble Homme Chemise Blanche + Pantalon Marron",cat:"Vêtements",prix:0,img:"tenue1.jpg",vendeur:"Fournisseur vérifié"},
-{id:12,nom:"Ensemble Homme Pull Blanc + Pantalon Marron",cat:"Vêtements",prix:0,img:"tenue2.jpg",vendeur:"Fournisseur vérifié"},
-{id:13,nom:"Ensemble Homme Pull Bordeaux",cat:"Vêtements",prix:0,img:"tenue3.jpg",vendeur:"Fournisseur vérifié"},
-{id:14,nom:"Ensemble Homme Veste Marron + Cravate",cat:"Vêtements",prix:0,img:"tenue4.jpg",vendeur:"Fournisseur vérifié"},
-{id:15,nom:"Ensemble Homme Veste Rose + Cravate",cat:"Vêtements",prix:0,img:"tenue5.jpg",vendeur:"Fournisseur vérifié"},
-{id:16,nom:"Ensemble Homme Chemise Carreaux + Jean",cat:"Vêtements",prix:0,img:"tenue6.jpg",vendeur:"Fournisseur vérifié"},
-{id:17,nom:"iPhone Bordeaux Neuf",cat:"Électronique",prix:0,img:"phone1.jpg",vendeur:"Fournisseur vérifié"},
-{id:18,nom:"Protège Caméra iPhone Brillant",cat:"Électronique",prix:0,img:"accessoire1.jpg",vendeur:"Fournisseur vérifié"},
-{id:19,nom:"Coques iPhone Couleurs",cat:"Électronique",prix:0,img:"accessoire2.jpg",vendeur:"Fournisseur vérifié"},
-{id:20,nom:"Lunettes de Soleil Noires Tendance",cat:"Accessoires",prix:0,img:"lunettes1.jpg",vendeur:"Fournisseur vérifié"},
-{id:21,nom:"Parfum Sauvage Noir",cat:"Beauté",prix:0,img:"parfum1.jpg",vendeur:"Fournisseur vérifié"},
-{id:22,nom:"Sac Bandoulière Noir Cuir",cat:"Accessoires",prix:0,img:"sac1.jpg",vendeur:"Fournisseur vérifié"},
-{id:23,nom:"Set Bracelets Argentés Femme",cat:"Accessoires",prix:0,img:"bijou1.jpg",vendeur:"Fournisseur vérifié"},
-{id:24,nom:"Bracelets Trèfle Multi Couleurs",cat:"Accessoires",prix:0,img:"bijou2.jpg",vendeur:"Fournisseur vérifié"},
-{id:25,nom:"Set Collier + Boucles + Bague Trèfle",cat:"Accessoires",prix:0,img:"bijou3.jpg",vendeur:"Fournisseur vérifié"},
-{id:26,nom:"Coffret Collier Vert Trèfle",cat:"Accessoires",prix:0,img:"bijou4.jpg",vendeur:"Fournisseur vérifié"},
-{id:27,nom:"Set Bracelets Dorés et Argentés",cat:"Accessoires",prix:0,img:"bijou5.jpg",vendeur:"Fournisseur vérifié"},
-{id:28,nom:"Survêtement Nike Bleu Ciel",cat:"Vêtements",prix:0,img:"survet1.jpg",vendeur:"Fournisseur vérifié"},
-{id:29,nom:"Survêtement Nike Gris",cat:"Vêtements",prix:0,img:"survet2.jpg",vendeur:"Fournisseur vérifié"},
-{id:30,nom:"Casquettes LA / NY / Chicago",cat:"Accessoires",prix:0,img:"casquette1.jpg",vendeur:"Fournisseur vérifié"},
-{id:31,nom:"Cagoule Nike Pro Noire",cat:"Accessoires",prix:0,img:"cagoule1.jpg",vendeur:"Fournisseur vérifié"},
-{id:32,nom:"Bonnet Nike Dri-FIT Noir",cat:"Accessoires",prix:0,img:"bonnet1.jpg",vendeur:"Fournisseur vérifié"},
-{id:33,nom:"Colliers Croix + Plaque Acier",cat:"Accessoires",prix:0,img:"collier1.jpg",vendeur:"Fournisseur vérifié"},
-{id:34,nom:"Montres Connectées Couleurs",cat:"Électronique",prix:0,img:"montre1.jpg",vendeur:"Fournisseur vérifié"},
-{id:35,nom:"Montre Ultra 3 + Écouteurs + 7 Bracelets",cat:"Électronique",prix:0,img:"montre2.jpg",vendeur:"Fournisseur vérifié"},
-{id:36,nom:"Ring Light + Trépied + Support Téléphone",cat:"Électronique",prix:0,img:"ring1.jpg",vendeur:"Fournisseur vérifié"},
-{id:37,nom:"Ring Light avec Trépied Pro",cat:"Électronique",prix:0,img:"ring2.jpg",vendeur:"Fournisseur vérifié"},
+let cat = 'all';
+let cart = [];
+const products = [
+{id:1, name:"Robe Boubou Bleue + Jaune", cat:"robes", price:16000, img:"IMG_3621.jpeg", desc:"Taille S - XL"},
+{id:2, name:"Robe Boubou Orange", cat:"robes", price:15000, img:"IMG_3622.jpeg", desc:"Taille S - XL"},
+{id:3, name:"Robe Boubou Violette", cat:"robes", price:17000, img:"IMG_3623.jpeg", desc:"Taille S - XL"},
+{id:4, name:"Robe Boubou Beige Fleurie", cat:"robes", price:18000, img:"IMG_3624.jpeg", desc:"Taille S - XL"},
+{id:5, name:"Basket Adidas Campus Noir", cat:"chaussures", price:18000, img:"IMG_3578.jpeg", desc:"Pointure 39 - 44"},
+{id:6, name:"Basket Nike Shox Noir", cat:"chaussures", price:20000, img:"IMG_3577.jpeg", desc:"Pointure 39 - 44"},
+{id:7, name:"Basket Nike Air Max 95 Vert", cat:"chaussures", price:22000, img:"IMG_3576.jpeg", desc:"Pointure 39 - 44"},
+{id:8, name:"Basket Jordan 1 Marron / Vert", cat:"chaussures", price:25000, img:"IMG_3575.jpeg", desc:"Pointure 39 - 44"},
+{id:9, name:"Basket Jordan 4 Bleu Ciel", cat:"chaussures", price:28000, img:"IMG_3574.jpeg", desc:"Pointure 39 - 44"},
+{id:10, name:"Basket Nike Air Force Color", cat:"chaussures", price:20000, img:"IMG_3573.jpeg", desc:"Pointure 39 - 44"}
 ];
-function afficherCats(){
-  document.getElementById("cats").innerHTML = cats.map(c=>`<button class="${c===catActive?'active':''}" onclick="setCat('${c}')">${c}</button>`).join("");
+function render(){
+let q = document.getElementById('search').value.toLowerCase();
+let list = products.filter(p => (cat==='all' || p.cat===cat) && p.name.toLowerCase().includes(q));
+document.getElementById('grid').innerHTML = list.map(p =>
+`<div class="card">
+<img src="${p.img}">
+<div class="card-body">
+<h3>${p.name}</h3>
+<p>${p.desc}</p>
+<div class="price">${p.price} FC</div>
+<button class="add" onclick="add(${p.id})">Ajouter au panier</button>
+</div>
+</div>`
+).join('');
 }
-function setCat(c){catActive=c;afficherCats();afficher();}
-function afficher(){
-  let q=document.getElementById("search").value.toLowerCase();
-  let liste=produits.filter(p=>(catActive==="Tout"||p.cat===catActive) && p.nom.toLowerCase().includes(q));
-  document.getElementById("grid").innerHTML=liste.map(p=>{
-    let msg=encodeURIComponent("Bonjour Marché de Goma, je veux commander : "+p.nom+". Paiement : Mobile Money ou Face à Face. C'est disponible ?");
-    return `<div class="card">
-      <img src="${p.img}" alt="${p.nom}">
-      <div class="info">
-        <h3>${p.nom}</h3>
-        <div class="cat">${p.cat}</div>
-        <div class="price">💬 Prix sur WhatsApp</div>
-        <div class="seller">✅ ${p.vendeur} • 💳 Mobile Money / Face à Face</div>
-        <a class="btn" href="https://wa.me/${whatsappNumber}?text=${msg}" target="_blank">Commander sur WhatsApp</a>
-      </div>
-    </div>`;
-  }).join("");
+function add(id){
+cart.push(products.find(p => p.id===id));
+update();
 }
-afficherCats();
-afficher();
+function update(){
+document.getElementById('count').innerText = cart.length;
+let total = cart.reduce((s,p) => s+p.price, 0);
+document.getElementById('total').innerText = 'Total: ' + total + ' FC';
+document.getElementById('cartItems').innerHTML = cart.map((p,i) =>
+`<div class="cart-item">
+<img src="${p.img}">
+<div>
+<b>${p.name}</b><br>${p.price} FC
+</div>
+<button onclick="remove(${i})">X</button>
+</div>`
+).join('') || 'Panier vide';
+let msg = 'Bonjour March-, je veux commander:%0A' + cart.map(p => '- ' + p.name + ' (' + p.price + ' FC)').join('%0A') + '%0A Total: ' + total + ' FC';
+document.getElementById('orderBtn').href = 'https://wa.me/243997185755?text=' + msg;
+}
+function remove(i){
+cart.splice(i,1);
+update();
+}
+function toggleCart(){
+document.getElementById('drawer').classList.toggle('open');
+}
+function setCat(c,btn){
+cat = c;
+document.querySelectorAll('.cats button').forEach(b => b.classList.remove('active'));
+btn.classList.add('active');
+render();
+}
+render();
+update();
 </script>
 </body>
 </html>
